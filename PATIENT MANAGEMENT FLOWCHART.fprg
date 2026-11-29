@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="PATIENT MANAGEMENT FLOWCHART"/>
+        <attribute name="authors" value="Mohamed"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-29 12:07:06 PM"/>
+        <attribute name="created" value="TW9oYW1lZDtNT0hBTUVEOzIwMjYtMTEtMjk7MTE6MTA6MTEgQU07MjQ2Mw=="/>
+        <attribute name="edited" value="TW9oYW1lZDtNT0hBTUVEOzIwMjYtMTEtMjk7MTI6MDc6MDYgUE07MTsyNTk3"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <output expression="&quot; Welcome to Patient Management System&quot;" newline="True"/>
+            <declare name="username" type="String" array="False" size=""/>
+            <declare name="password" type="String" array="False" size=""/>
+            <input variable="Username"/>
+            <input variable="Password"/>
+            <declare name="LoginSuccess" type="Boolean" array="False" size=""/>
+            <assign variable="LoginSuccess" expression="(username = &quot;admin&quot; and password = &quot;1234&quot;)"/>
+            <if expression="LoginSuccess = TRUE">
+                <then>
+                    <output expression="&quot;login Successful&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Invalid Login&quot;" newline="True"/>
+                </else>
+            </if>
+            <declare name="choice" type="Integer" array="False" size=""/>
+            <output expression="&quot;MAIN MENU&quot;" newline="True"/>
+            <output expression="&quot;1. Search Patient&quot;" newline="True"/>
+            <output expression="&quot;2. Register Patient&quot;" newline="True"/>
+            <output expression="&quot;3. Logout&quot;" newline="True"/>
+            <input variable="choice"/>
+            <if expression="choice = 1">
+                <then>
+                    <declare name="PatientName" type="String" array="False" size=""/>
+                    <output expression="&quot;Enter patient name&quot;" newline="True"/>
+                    <input variable="patientName"/>
+                    <output expression="&quot;Searching for patient...&quot;" newline="True"/>
+                    <output expression="&quot;Patient found&quot;" newline="True"/>
+                    <output expression="PatientName" newline="True"/>
+                </then>
+                <else>
+                    <if expression="choice = 2">
+                        <then>
+                            <declare name="dateOfBirth" type="String" array="False" size=""/>
+                            <declare name="gender" type="String" array="False" size=""/>
+                            <declare name="patientName" type="String" array="False" size=""/>
+                            <output expression="&quot;Enter Patient name&quot;" newline="True"/>
+                            <input variable="patientName"/>
+                            <output expression="&quot;Enter date of birth&quot;" newline="True"/>
+                            <input variable="dateOfBirth"/>
+                            <output expression="&quot;Enter gender&quot;" newline="True"/>
+                            <input variable="gender"/>
+                            <output expression="&quot;Patient registered successfully&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="choice = 3">
+                                <then>
+                                    <output expression="&quot;Logging out...&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <output expression="&quot;Invalid menu choice&quot;" newline="True"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
